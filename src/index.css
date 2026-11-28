@@ -204,6 +204,16 @@
 }
 
 /* ─── Dark Mode Surface & Typography Overrides ──────── */
+
+/* Make all page-background sections respond to dark mode via CSS vars */
+.section-ivory,
+.section-white,
+.section-alt,
+.section-inset {
+  transition: background-color 0.25s ease;
+}
+
+/* bg-ivory / bg-white Tailwind class overrides in dark mode */
 .dark .bg-ivory,
 .dark .bg-ivory\/70,
 .dark .bg-ivory\/40 {
@@ -228,6 +238,13 @@
   background-color: rgba(184, 154, 98, 0.08);
 }
 
+/* Ensure editorial-card uses CSS vars (already does via var(--bg-surface)) */
+.dark .editorial-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-soft);
+}
+
+/* text-navy → light parchment in dark mode (except on gold/button contexts) */
 .dark .text-navy {
   color: #F2EDE3;
 }
@@ -256,6 +273,12 @@
   color: rgba(232, 226, 214, 0.48);
 }
 
+/* [var(--text-primary)]/80 patterns used in JSX */
+.dark [style*="--text-primary"] {
+  color: var(--text-primary);
+}
+
+/* Borders */
 .dark .border-navy\/10,
 .dark .border-navy\/15 {
   border-color: var(--border-soft);
@@ -267,6 +290,8 @@
 .dark .hover\:text-navy:hover {
   color: #CEB482;
 }
+
+/* Inputs & textareas */
 .dark input.bg-ivory\/40,
 .dark textarea.bg-ivory\/40 {
   background-color: var(--input-bg);
@@ -276,6 +301,9 @@
 .dark textarea.bg-ivory\/40:focus {
   background-color: var(--bg-surface);
 }
+
+/* Navbar in light mode — always navy bg so text stays white; no override needed.
+   The navbar has bg-navy/97 or bg-gradient-to-b from-navy/85 — always dark. */
 
 /* ─── Custom Scrollbar ───────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }

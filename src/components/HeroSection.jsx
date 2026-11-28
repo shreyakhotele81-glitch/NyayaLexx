@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
+import BackButton from './BackButton';
 
 export default function HeroSection({
   eyebrow,
@@ -43,6 +44,7 @@ export default function HeroSection({
           transition={{ duration: 0.65, ease: 'easeOut' }}
           className={compact ? 'max-w-4xl' : 'max-w-3xl'}
         >
+          <BackButton dark className="mb-5" />
           {eyebrow && (
             <div className="flex items-center gap-3 mb-5">
               <span className="h-px w-10 bg-gold" />

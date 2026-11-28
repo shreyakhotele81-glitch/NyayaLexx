@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import Timeline from './Timeline';
 import Breadcrumbs from './Breadcrumbs';
+import BackButton from './BackButton';
 import { getSubjectByName } from '../data/subjects';
 
 export default function CaseDetail({
@@ -46,24 +47,31 @@ export default function CaseDetail({
     caseItem.origin &&
     !caseItem.origin.toLowerCase().includes('indian');
 
-  return (
-    <div className="min-h-screen" style={{ backgroundColor: "var(--bg-page)" }}>
-      {/* A. Case Header (Deep Navy Editorial Header) */}
-      <section className="bg-navy text-white pt-28 pb-14 border-b border-gold/25">
-        <div className="editorial-container">
-          <Breadcrumbs
-            dark
-            items={[
-              { label: 'Home', to: '/' },
-              { label: 'Explore Cases', to: '/explore' },
-              ...(subjectObj
-                ? [{ label: subjectObj.name, to: `/subjects/${subjectObj.slug}` }]
-                : []),
-              { label: caseItem.title },
-            ]}
-          />
+  const hasArguments =
+    (caseItem.petitionerArguments && caseItem.petitionerArguments.length > 0) ||
+    (caseItem.respondentArguments && caseItem.respondentArguments.length > 0);
 
-          <div className="flex flex-wrap items-center gap-2.5 mt-4 mb-4">
+  return (
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-page)' }}>
+      {/* Case Header */}
+      <section className="bg-navy text-white pt-28 pb-12 border-b border-gold/25">
+        <div className="editorial-container">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
+            <BackButton dark fallback={subjectObj ? `/subjects/${subjectObj.slug}` : '/explore'} />
+            <Breadcrumbs
+              dark
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Subjects', to: '/subjects' },
+                ...(subjectObj
+                  ? [{ label: subjectObj.shortName || subjectObj.name, to: `/subjects/${subjectObj.slug}` }]
+                  : []),
+                { label: caseItem.title },
+              ]}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 mt-3 mb-4">
             <span className="px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] bg-gold text-navy">
               {caseItem.year}
             </span>
@@ -86,119 +94,104 @@ export default function CaseDetail({
             {caseItem.title}
           </h1>
 
-          {/* Structured Header Metadata Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8 pt-6 border-t border-white/15 text-sm">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-gold mb-1 flex items-center gap-1.5">
-                <Landmark className="w-3.5 h-3.5" /> Court / Forum
-              </p>
-              <p className="text-white/90 font-medium">{caseItem.court || 'Information to be added.'}</p>
+          {/* Clean Metadata Row */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mt-6 pt-5 border-t border-white/15 text-sm">
+            {caseItem.court && (
+              <div className="flex items-center gap-2 text-white/90">
+                <Landmark className="w-4 h-4 text-gold shrink-0" />
+                <span>{caseItem.court}</span>
+              </div>
+            )}
+            {caseItem.citation && (
+              <div className="flex items-center gap-2 text-white/90">
+                <BookOpen className="w-4 h-4 text-gold shrink-0" />
+                <span>{caseItem.citation}</span>
+              </div>
+            )}
+            <div className="flex items-center gap-2 text-white/90">
+              <Calendar className="w-4 h-4 text-gold shrink-0" />
+              <span>{caseItem.date || caseItem.year}</span>
             </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-gold mb-1 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" /> Citation
-              </p>
-              <p className="text-white/90 font-medium">
-                {caseItem.citation || 'Information to be added.'}
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-gold mb-1 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" /> Judgment Date
-              </p>
-              <p className="text-white/90 font-medium">
-                {caseItem.date || `Year: ${caseItem.year} (Exact date: Information to be added.)`}
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-gold mb-1 flex items-center gap-1.5">
-                <Gavel className="w-3.5 h-3.5" /> Bench / Judges
-              </p>
-              <p className="text-white/90 font-medium">
-                {caseItem.judges && caseItem.judges.length > 0
-                  ? caseItem.judges.join(', ')
-                  : 'Information to be added.'}
-              </p>
-            </div>
+            {caseItem.judges && caseItem.judges.length > 0 && (
+              <div className="flex items-center gap-2 text-white/90">
+                <Gavel className="w-4 h-4 text-gold shrink-0" />
+                <span>{caseItem.judges.join(', ')}</span>
+              </div>
+            )}
           </div>
 
           {/* Action Toolbar */}
-          <div className="flex flex-wrap items-center gap-3 mt-8 no-print">
+          <div className="flex flex-wrap items-center gap-3 mt-7 no-print">
             <button
               type="button"
               onClick={() => onToggleBookmark && onToggleBookmark(caseItem.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] border transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] border transition-colors ${
                 isBookmarked
                   ? 'bg-gold text-navy border-gold'
                   : 'border-gold/50 text-white hover:bg-gold/15'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" fill={isBookmarked ? 'currentColor' : 'none'} />
-              {isBookmarked ? 'Bookmarked' : 'Bookmark Case'}
+              {isBookmarked ? 'Bookmarked' : 'Bookmark'}
             </button>
 
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] border border-white/25 text-white hover:border-gold hover:text-gold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] border border-white/25 text-white hover:border-gold hover:text-gold transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? 'Link Copied' : 'Copy Case Link'}
+              {copied ? 'Copied' : 'Copy Link'}
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] border border-white/25 text-white hover:border-gold hover:text-gold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] border border-white/25 text-white hover:border-gold hover:text-gold transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
-              Print Case Details
+              Print
             </button>
           </div>
         </div>
       </section>
 
-      {/* Main Content Body */}
-      <div className="editorial-container py-12 sm:py-16 print-full-width">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Primary Research Column (8 cols) */}
-          <div className="lg:col-span-8 space-y-10">
-            {/* B. Case Overview */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section I · Case Overview
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-4">
-                Executive Summary
-              </h2>
-              <p className="text-base text-charcoal/85 leading-relaxed">
-                {caseItem.summary || 'Information to be added.'}
-              </p>
-            </section>
+      {/* Simplified Single-Document Body + Clean Sidebar */}
+      <div className="editorial-container py-10 sm:py-14 print-full-width">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Primary Reading Column (8 cols) */}
+          <article className="lg:col-span-8 editorial-card border border-navy/10 p-7 sm:p-10 shadow-editorial space-y-8">
+            {/* Summary */}
+            {caseItem.summary && (
+              <section>
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-3">
+                  Overview
+                </h2>
+                <p className="text-base text-charcoal/85 leading-relaxed">
+                  {caseItem.summary}
+                </p>
+              </section>
+            )}
 
-            {/* C. Background & Facts */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section II · Factual Matrix
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-4">
-                Background &amp; Facts
-              </h2>
-              <p className="text-base text-charcoal/85 leading-relaxed">
-                {caseItem.background || 'Information to be added.'}
-              </p>
-            </section>
+            {/* Facts & Background */}
+            {caseItem.background && (
+              <section className="pt-7 border-t border-navy/10">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-3">
+                  Facts &amp; Background
+                </h2>
+                <p className="text-base text-charcoal/85 leading-relaxed">
+                  {caseItem.background}
+                </p>
+              </section>
+            )}
 
-            {/* D. Key Legal Issues */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section III · Questions Framed
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-4">
-                Key Legal Issues
-              </h2>
-              {caseItem.legalIssues && caseItem.legalIssues.length > 0 ? (
-                <ul className="space-y-3">
+            {/* Key Legal Issues */}
+            {caseItem.legalIssues && caseItem.legalIssues.length > 0 && (
+              <section className="pt-7 border-t border-navy/10">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-3">
+                  Principal Legal Issues
+                </h2>
+                <ul className="space-y-2.5">
                   {caseItem.legalIssues.map((issue, idx) => (
                     <li key={idx} className="flex items-start gap-3 text-charcoal/85">
                       <span className="font-serif font-semibold text-gold-dark mt-0.5">
@@ -208,210 +201,174 @@ export default function CaseDetail({
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
-              )}
-            </section>
+              </section>
+            )}
 
-            {/* E. Arguments Presented */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section IV · Submissions
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-5">
-                Arguments Presented
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-ivory/70 border border-navy/10 p-5">
-                  <h3 className="font-serif text-lg text-navy font-semibold mb-3 pb-2 border-b border-gold/40">
-                    Petitioner / Appellant
-                  </h3>
-                  {caseItem.petitionerArguments && caseItem.petitionerArguments.length > 0 ? (
-                    <ul className="space-y-2.5 text-sm text-charcoal/85 leading-relaxed">
-                      {caseItem.petitionerArguments.map((arg, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-gold-dark font-bold">•</span>
-                          <span>{arg}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
+            {/* Arguments Presented (only if present) */}
+            {hasArguments && (
+              <section className="pt-7 border-t border-navy/10">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-4">
+                  Arguments Presented
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {caseItem.petitionerArguments && caseItem.petitionerArguments.length > 0 && (
+                    <div className="bg-ivory/70 border border-navy/10 p-5">
+                      <h3 className="font-serif text-base text-navy font-semibold mb-2.5 pb-2 border-b border-gold/40">
+                        Petitioner / Appellant
+                      </h3>
+                      <ul className="space-y-2 text-sm text-charcoal/85 leading-relaxed">
+                        {caseItem.petitionerArguments.map((arg, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-gold-dark font-bold">•</span>
+                            <span>{arg}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {caseItem.respondentArguments && caseItem.respondentArguments.length > 0 && (
+                    <div className="bg-ivory/70 border border-navy/10 p-5">
+                      <h3 className="font-serif text-base text-navy font-semibold mb-2.5 pb-2 border-b border-gold/40">
+                        Respondent / Defence
+                      </h3>
+                      <ul className="space-y-2 text-sm text-charcoal/85 leading-relaxed">
+                        {caseItem.respondentArguments.map((arg, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-gold-dark font-bold">•</span>
+                            <span>{arg}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </div>
+              </section>
+            )}
 
-                <div className="bg-ivory/70 border border-navy/10 p-5">
-                  <h3 className="font-serif text-lg text-navy font-semibold mb-3 pb-2 border-b border-gold/40">
-                    Respondent / Defence
-                  </h3>
-                  {caseItem.respondentArguments && caseItem.respondentArguments.length > 0 ? (
-                    <ul className="space-y-2.5 text-sm text-charcoal/85 leading-relaxed">
-                      {caseItem.respondentArguments.map((arg, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-gold-dark font-bold">•</span>
-                          <span>{arg}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
-                  )}
-                </div>
-              </div>
-            </section>
+            {/* Judgment & Ratio Decidendi */}
+            {caseItem.judgment && (
+              <section className="bg-navy text-white border-l-4 border-gold p-6 sm:p-7">
+                <h2 className="font-serif text-xl sm:text-2xl text-white font-semibold mb-3 flex items-center gap-2.5">
+                  <Scale className="w-5 h-5 text-gold shrink-0" />
+                  Decision &amp; Ratio Decidendi
+                </h2>
+                <p className="text-base text-white/90 leading-relaxed">
+                  {caseItem.judgment}
+                </p>
+              </section>
+            )}
 
-            {/* F. Judgment & Verdict */}
-            <section className="bg-navy text-white border border-gold/30 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold mb-1">
-                Section V · Decision &amp; Ratio Decidendi
-              </p>
-              <h2 className="font-serif text-2xl text-white font-semibold mb-4 flex items-center gap-2.5">
-                <Scale className="w-6 h-6 text-gold" />
-                Judgment &amp; Verdict
-              </h2>
-              <p className="text-base text-white/90 leading-relaxed">
-                {caseItem.judgment || 'Information to be added.'}
-              </p>
-            </section>
-
-            {/* G. Legal Principles Established */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section VI · Doctrinal Contribution
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-4">
-                Legal Principles Established
-              </h2>
-              {caseItem.legalPrinciples && caseItem.legalPrinciples.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {/* Legal Principles Established */}
+            {caseItem.legalPrinciples && caseItem.legalPrinciples.length > 0 && (
+              <section className="pt-7 border-t border-navy/10">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-3">
+                  Key Principles Established
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {caseItem.legalPrinciples.map((prin, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-4 bg-ivory border-l-2 border-gold"
+                      className="flex items-start gap-2.5 p-3.5 bg-ivory border-l-2 border-gold"
                     >
                       <ShieldCheck className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
                       <span className="text-sm font-medium text-navy leading-snug">{prin}</span>
                     </div>
                   ))}
                 </div>
-              ) : (
-                <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
-              )}
-            </section>
+              </section>
+            )}
 
-            {/* I. Impact on Indian Law */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial space-y-5">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                  Section VII · Jurisprudence &amp; Legacy
-                </p>
-                <h2 className="font-serif text-2xl text-navy font-semibold">
-                  Impact on Indian Law
+            {/* Significance & Subsequent Position */}
+            {(caseItem.constitutionalImpact || caseItem.longTermImpact) && (
+              <section className="pt-7 border-t border-navy/10 space-y-4">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold">
+                  Significance &amp; Subsequent Position
                 </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-navy mb-2">
-                    Constitutional &amp; Subject Significance
-                  </h3>
-                  <p className="text-sm text-[var(--text-primary)]/80 leading-relaxed">
-                    {caseItem.constitutionalImpact || 'Information to be added.'}
+                {caseItem.constitutionalImpact && (
+                  <p className="text-base text-charcoal/85 leading-relaxed">
+                    {caseItem.constitutionalImpact}
                   </p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-navy mb-2">
-                    Subsequent Position &amp; Long-Term Impact
-                  </h3>
-                  <p className="text-sm text-[var(--text-primary)]/80 leading-relaxed">
-                    {caseItem.longTermImpact || 'Information to be added.'}
+                )}
+                {caseItem.longTermImpact && caseItem.longTermImpact !== caseItem.constitutionalImpact && (
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {caseItem.longTermImpact}
                   </p>
-                </div>
-              </div>
-            </section>
+                )}
+              </section>
+            )}
 
-            {/* J. Timeline */}
-            <section className="editorial-card border border-navy/10 p-7 sm:p-8 shadow-editorial">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Section VIII · Chronology
-              </p>
-              <h2 className="font-serif text-2xl text-navy font-semibold mb-5">
-                Case Timeline
-              </h2>
-              <Timeline events={caseItem.timeline} />
-            </section>
-          </div>
+            {/* Timeline (only if present) */}
+            {caseItem.timeline && caseItem.timeline.length > 0 && (
+              <section className="pt-7 border-t border-navy/10">
+                <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-4">
+                  Timeline
+                </h2>
+                <Timeline events={caseItem.timeline} />
+              </section>
+            )}
+          </article>
 
           {/* Right Sidebar (4 cols) */}
-          <aside className="lg:col-span-4 space-y-8">
-            {/* H. Constitutional and Legal Provisions Involved (Clickable!) */}
-            <section className="editorial-card border border-navy/10 p-6 shadow-editorial">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Interactive Cross-Reference
-              </p>
-              <h2 className="font-serif text-xl text-navy font-semibold mb-4">
-                Constitutional &amp; Legal Provisions
+          <aside className="lg:col-span-4 space-y-6">
+            {/* Provisions & Keywords */}
+            <section className="editorial-card border border-navy/10 p-6 shadow-editorial space-y-5">
+              <h2 className="font-serif text-xl text-navy font-semibold">
+                Relevant Provisions
               </h2>
 
-              <div className="space-y-5">
+              {caseItem.constitutionalArticles && caseItem.constitutionalArticles.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2.5">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2">
                     Constitutional Articles
                   </h3>
-                  {caseItem.constitutionalArticles && caseItem.constitutionalArticles.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {caseItem.constitutionalArticles.map((art) => (
-                        <Link
-                          key={art}
-                          to={`/search?q=${encodeURIComponent(art)}`}
-                          className="px-3 py-1.5 text-xs font-semibold bg-navy text-gold hover:bg-gold hover:text-navy transition-colors"
-                          title={`Search all cases involving ${art}`}
-                        >
-                          {art}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-charcoal/60 italic">
-                      No specific Constitutional Article tagged for this entry.
-                    </p>
-                  )}
+                  <div className="flex flex-wrap gap-1.5">
+                    {caseItem.constitutionalArticles.map((art) => (
+                      <Link
+                        key={art}
+                        to={`/search?q=${encodeURIComponent(art)}`}
+                        className="px-2.5 py-1 text-xs font-semibold bg-navy text-gold hover:bg-gold hover:text-navy transition-colors"
+                      >
+                        {art}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
+              )}
 
+              {caseItem.statutes && caseItem.statutes.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2.5">
-                    Statutes &amp; Provisions
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2">
+                    Statutes &amp; Sections
                   </h3>
-                  {caseItem.statutes && caseItem.statutes.length > 0 ? (
-                    <div className="space-y-3">
-                      {caseItem.statutes.map((st, idx) => (
-                        <div key={idx} className="bg-ivory p-3.5 border border-navy/10">
-                          <p className="text-xs font-semibold text-navy mb-2">{st.name}</p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {(st.provisions || []).map((prov) => (
-                              <Link
-                                key={prov}
-                                to={`/search?q=${encodeURIComponent(prov)}`}
-                                className="px-2 py-0.5 text-[11px] bg-white border border-navy/15 text-charcoal/85 hover:border-gold hover:text-navy transition-colors"
-                              >
-                                {prov}
-                              </Link>
-                            ))}
-                          </div>
+                  <div className="space-y-2.5">
+                    {caseItem.statutes.map((st, idx) => (
+                      <div key={idx} className="bg-ivory p-3 border border-navy/10">
+                        <p className="text-xs font-semibold text-navy mb-1.5">{st.name}</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(st.provisions || []).map((prov) => (
+                            <Link
+                              key={prov}
+                              to={`/search?q=${encodeURIComponent(prov)}`}
+                              className="px-2 py-0.5 text-[11px] bg-white border border-navy/15 text-charcoal/85 hover:border-gold hover:text-navy transition-colors"
+                            >
+                              {prov}
+                            </Link>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-charcoal/60 italic">Information to be added.</p>
-                  )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
+              )}
 
+              {caseItem.legalKeywords && caseItem.legalKeywords.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2.5">
-                    Related Legal Keywords
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-charcoal/65 mb-2">
+                    Keywords
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
-                    {(caseItem.legalKeywords || []).map((kw) => (
+                    {caseItem.legalKeywords.map((kw) => (
                       <Link
                         key={kw}
                         to={`/search?q=${encodeURIComponent(kw)}`}
@@ -422,19 +379,16 @@ export default function CaseDetail({
                     ))}
                   </div>
                 </div>
-              </div>
+              )}
             </section>
 
-            {/* L. References & Sources */}
-            <section className="editorial-card border border-navy/10 p-6 shadow-editorial">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Primary Verification
-              </p>
-              <h2 className="font-serif text-xl text-navy font-semibold mb-3">
-                References &amp; Sources
-              </h2>
-              {caseItem.sources && caseItem.sources.length > 0 ? (
-                <ul className="space-y-2.5 text-sm">
+            {/* References & Sources */}
+            {caseItem.sources && caseItem.sources.length > 0 && (
+              <section className="editorial-card border border-navy/10 p-6 shadow-editorial">
+                <h2 className="font-serif text-xl text-navy font-semibold mb-3">
+                  References
+                </h2>
+                <ul className="space-y-2 text-sm">
                   {caseItem.sources.map((src, idx) => (
                     <li key={idx}>
                       <a
@@ -449,30 +403,21 @@ export default function CaseDetail({
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
-              )}
-              <p className="text-[11px] text-slate-secondary mt-4 pt-3 border-t border-navy/10 leading-relaxed">
-                Verify full-text judgment, paragraph numbering, and subsequent legislative updates
-                (such as BNS/BNSS/Income-tax Act, 2025) against official court records.
-              </p>
-            </section>
+              </section>
+            )}
 
-            {/* K. Related Cases */}
-            <section className="editorial-card border border-navy/10 p-6 shadow-editorial no-print">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-1">
-                Connected Precedents
-              </p>
-              <h2 className="font-serif text-xl text-navy font-semibold mb-4">
-                Related Cases
-              </h2>
-              {relatedCases.length > 0 ? (
-                <div className="space-y-3">
+            {/* Related Cases */}
+            {relatedCases.length > 0 && (
+              <section className="editorial-card border border-navy/10 p-6 shadow-editorial no-print">
+                <h2 className="font-serif text-xl text-navy font-semibold mb-3">
+                  Related Cases
+                </h2>
+                <div className="space-y-2.5">
                   {relatedCases.map((rel) => (
                     <Link
                       key={rel.id}
                       to={`/cases/${rel.slug}`}
-                      className="block p-3.5 bg-ivory/75 border border-navy/10 hover:border-gold transition-colors group"
+                      className="block p-3 bg-ivory/75 border border-navy/10 hover:border-gold transition-colors group"
                     >
                       <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.12em] text-gold-dark font-semibold mb-1">
                         <span>{rel.subject}</span>
@@ -485,22 +430,20 @@ export default function CaseDetail({
                     </Link>
                   ))}
                 </div>
-              ) : (
-                <p className="text-sm text-charcoal/65 italic">Information to be added.</p>
-              )}
-            </section>
+              </section>
+            )}
 
-            {/* Back Navigation Buttons */}
+            {/* Quick Navigation */}
             <div className="flex flex-col gap-2.5 no-print">
               {subjectObj && (
                 <Link to={`/subjects/${subjectObj.slug}`} className="btn-outline-navy w-full">
                   <ArrowLeft className="w-4 h-4" />
-                  Back to {subjectObj.shortName}
+                  All {subjectObj.shortName} Cases
                 </Link>
               )}
               <Link to="/explore" className="btn-outline-navy w-full">
                 <ArrowLeft className="w-4 h-4" />
-                Back to All Landmark Cases
+                Explore All Cases
               </Link>
             </div>
           </aside>

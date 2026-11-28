@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, SearchX, Sparkles } from 'lucide-react';
+import { BookOpen, SearchX, SlidersHorizontal } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import SearchBar from '../components/SearchBar';
 import SubjectCard from '../components/SubjectCard';
@@ -27,6 +27,7 @@ export default function Explore() {
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [showFilters, setShowFilters] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState(() => getBookmarkedIds());
 
   useEffect(() => {
@@ -127,23 +128,12 @@ export default function Explore() {
       </HeroSection>
 
       {/* Global Case Search Section */}
-      <section className="section-ivory py-12 sm:py-16 border-b border-navy/10">
+      <section className="section-ivory py-10 sm:py-14 border-b border-navy/10">
         <div className="editorial-container">
-          <div className="editorial-card border border-gold/35 p-6 sm:p-9 shadow-editorial">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark mb-1 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Global Multi-Field Search Engine
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl text-navy font-semibold">
-                  Search Across All Cases, Constitutional Articles &amp; Principles
-                </h2>
-              </div>
-              <span className="text-xs text-charcoal/65">
-                Searches titles, citations, judges, facts, issues, holdings, articles &amp; statutes
-              </span>
-            </div>
+          <div className="editorial-card border border-gold/35 p-6 sm:p-8 shadow-editorial">
+            <h2 className="font-serif text-xl sm:text-2xl text-navy font-semibold mb-4">
+              Search All Cases &amp; Legal Provisions
+            </h2>
 
             <SearchBar
               value={query}
@@ -160,54 +150,50 @@ export default function Explore() {
                 'Section 377',
                 'D.K. Basu',
                 'Environmental Protection',
-                'Justice D.Y. Chandrachud',
               ]}
             />
           </div>
 
           {/* Search Results Panel (shown whenever user enters a query or selects a filter) */}
           {(hasActiveSearch || hasAnyFilter) && (
-            <div className="mt-10 space-y-6">
+            <div className="mt-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark">
-                    Global Search Results
-                  </p>
-                  <h3 className="font-serif text-2xl text-navy font-semibold">
-                    {finalResults.length} {finalResults.length === 1 ? 'Matching Case' : 'Matching Cases'}
-                    {hasActiveSearch && (
-                      <span className="font-normal text-charcoal/70">
-                        {' '}
-                        for &ldquo;<span className="text-navy font-semibold">{query.trim()}</span>&rdquo;
-                      </span>
-                    )}
-                  </h3>
-                </div>
+                <h3 className="font-serif text-2xl text-navy font-semibold">
+                  {finalResults.length} {finalResults.length === 1 ? 'Case' : 'Cases'}
+                  {hasActiveSearch && (
+                    <span className="font-normal text-[var(--text-muted)]">
+                      {' '}
+                      for &ldquo;<span className="text-navy font-semibold">{query.trim()}</span>&rdquo;
+                    </span>
+                  )}
+                </h3>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  {hasActiveSearch && (
-                    <Link
-                      to={`/search?q=${encodeURIComponent(query.trim())}`}
-                      className="btn-outline-navy"
-                    >
-                      Dedicated Results View
-                    </Link>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowFilters((prev) => !prev)}
+                    className="btn-outline-navy"
+                  >
+                    <SlidersHorizontal className="w-4 h-4" />
+                    Filters
+                  </button>
                   <button type="button" onClick={handleClearSearch} className="btn-primary">
-                    Clear Search
+                    Clear
                   </button>
                 </div>
               </div>
 
-              <FilterPanel
-                filters={filters}
-                onFilterChange={handleFilterChange}
-                onReset={() => setFilters(INITIAL_FILTERS)}
-                facets={facets}
-                subjects={LEGAL_SUBJECTS}
-                showSubjectFilter
-                hasActiveSearch={hasActiveSearch}
-              />
+              {showFilters && (
+                <FilterPanel
+                  filters={filters}
+                  onFilterChange={handleFilterChange}
+                  onReset={() => setFilters(INITIAL_FILTERS)}
+                  facets={facets}
+                  subjects={LEGAL_SUBJECTS}
+                  showSubjectFilter
+                  hasActiveSearch={hasActiveSearch}
+                />
+              )}
 
               {finalResults.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, SearchX } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import BackButton from '../components/BackButton';
 import SearchBar from '../components/SearchBar';
 import FilterPanel from '../components/FilterPanel';
 import CaseCard from '../components/CaseCard';
@@ -77,14 +78,17 @@ export default function SearchResults() {
       {/* Header */}
       <section className="bg-navy text-white pt-28 pb-12 border-b border-gold/25">
         <div className="editorial-container">
-          <Breadcrumbs
-            dark
-            items={[
-              { label: 'Home', to: '/' },
-              { label: 'Explore Cases', to: '/explore' },
-              { label: 'Global Search Results' },
-            ]}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <BackButton dark fallback="/explore" />
+            <Breadcrumbs
+              dark
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Explore Cases', to: '/explore' },
+                { label: 'Search Results' },
+              ]}
+            />
+          </div>
 
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mt-3 mb-2">
             Cross-Subject Legal Search

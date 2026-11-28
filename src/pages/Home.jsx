@@ -36,15 +36,14 @@ export default function Home() {
     <div>
       {/* 1. Hero Section */}
       <HeroSection
-        eyebrow="AN ARCHIVE OF INDIA'S JUDICIAL LEGACY"
         title={
           <>
             INDIA&apos;S
             <br />
-            LANDMARK CASES
+            LANDMARK JUDGEMENTS
           </>
         }
-        punchline="Cases that have revolutionised India's legal history."
+        punchline="A Repository of India's Most Influential Judgments"
         subtitle="Explore the judicial decisions that shaped our Constitution, defined our rights, and transformed the legal landscape of India."
         image="/images/supreme-court-hero.jpg"
         showScrollIndicator

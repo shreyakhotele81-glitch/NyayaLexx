@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, Trash2 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
+import BackButton from '../components/BackButton';
 import CaseCard from '../components/CaseCard';
 import { ALL_CASE_ENTRIES } from '../data/cases';
 import { clearAllBookmarks, getBookmarkedIds, toggleCaseBookmark } from '../utils/storage';
@@ -34,13 +35,16 @@ export default function Bookmarks() {
     <div className="min-h-screen" style={{ backgroundColor: "var(--bg-page)" }}>
       <section className="bg-navy text-white pt-28 pb-12 border-b border-gold/25">
         <div className="editorial-container">
-          <Breadcrumbs
-            dark
-            items={[
-              { label: 'Home', to: '/' },
-              { label: 'Saved Bookmarks' },
-            ]}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <BackButton dark fallback="/explore" />
+            <Breadcrumbs
+              dark
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Saved Bookmarks' },
+              ]}
+            />
+          </div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mt-3 mb-2">
             Personal Research Reading List (Local Browser Storage)
           </p>

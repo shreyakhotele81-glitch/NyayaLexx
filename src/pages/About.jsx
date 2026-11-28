@@ -5,11 +5,11 @@ import HeroSection from '../components/HeroSection';
 import TeamPhotoCard from '../components/TeamCard';
 
 const ALL_TEAM = [
-  { name: 'Aastha Chauhan',     image: '/images/team/Aastha Chauhan.png' },
-  { name: 'Shreya Khotele',     image: '/images/team/Shreya Khotele.png' },
-  { name: 'Khushi Gupta',       image: '/images/team/Khushi Gupta.png' },
-  { name: 'Aastha Shrivastava', image: '/images/team/Aastha Shrivastava.png' },
-  { name: 'Sanjana Parihar',    image: '/images/team/Sanjana Parihar.png' },
+  { name: 'Member 1', image: '/images/team/abc.png' },
+  { name: 'Member 2', image: '/images/team/abc.png' },
+  { name: 'Member 3', image: '/images/team/abc.png' },
+  { name: 'Member 4', image: '/images/team/abc.png' },
+  { name: 'Member 5', image: '/images/team/abc.png' },
 ];
 
 const MISSION_POINTS = [

@@ -4,17 +4,17 @@ import { ArrowRight } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import TeamPhotoCard from '../components/TeamCard';
 
-// Row 1 (3 people — Shreya Khotele in center)
+// Row 1 (3 people — Member 2 in center)
 const ROW1 = [
-  { name: 'Aastha Chauhan',     image: '/images/team/Aastha Chauhan.png' },
-  { name: 'Shreya Khotele',     image: '/images/team/Shreya Khotele.png' },
-  { name: 'Khushi Gupta',       image: '/images/team/Khushi Gupta.png' },
+  { name: 'Member 1', image: '/images/team/abc.png' },
+  { name: 'Member 2', image: '/images/team/abc.png' },
+  { name: 'Member 3', image: '/images/team/abc.png' },
 ];
 
 // Row 2 (2 people)
 const ROW2 = [
-  { name: 'Aastha Shrivastava', image: '/images/team/Aastha Shrivastava.png' },
-  { name: 'Sanjana Parihar',    image: '/images/team/Sanjana Parihar.png' },
+  { name: 'Member 4', image: '/images/team/abc.png' },
+  { name: 'Member 5', image: '/images/team/abc.png' },
 ];
 
 export default function Team() {
@@ -46,7 +46,7 @@ export default function Team() {
             <div className="h-px w-20 bg-gold mx-auto" />
           </div>
 
-          {/* Row 1 — 3 members, Shreya Khotele center */}
+          {/* Row 1 — 3 members, Member 2 center */}
           <div className="flex flex-wrap justify-center gap-10 sm:gap-14 mb-14 sm:mb-16">
             {ROW1.map((member) => (
               <TeamPhotoCard

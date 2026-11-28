@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Bookmark, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { getBookmarkedIds } from '../utils/storage';
 import { useTheme } from '../context/ThemeContext';
 
@@ -13,6 +13,14 @@ const NAV_ITEMS = [
   { label: 'Legal Subjects', to: '/subjects' },
   { label: 'Our Team',       to: '/team' },
   { label: 'Contact',        to: '/contact' },
+];
+
+const QUICK_SEARCHES = [
+  'Article 14',
+  'Article 21',
+  'Basic Structure',
+  'Natural Justice',
+  'Section 377',
 ];
 
 export function BrandLogo({ className = 'w-7 h-7' }) {
@@ -36,10 +44,14 @@ export function BrandLogo({ className = 'w-7 h-7' }) {
 
 export default function Navbar({ onOpenSignup }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const { dark, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [bookmarkCount, setBookmarkCount] = useState(() => getBookmarkedIds().length);
+  const searchInputRef = useRef(null);
 
   const hasHeroHeader = HERO_ROUTES.has(location.pathname);
 
@@ -50,7 +62,24 @@ export default function Navbar({ onOpenSignup }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location.pathname, location.search]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (searchOpen && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSearchOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const updateCount = () => setBookmarkCount(getBookmarkedIds().length);
@@ -62,13 +91,31 @@ export default function Navbar({ onOpenSignup }) {
     };
   }, []);
 
-  const isSolid = scrolled || !hasHeroHeader || mobileOpen;
+  const handleNavSearchSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setSearchOpen(false);
+    if (trimmed) {
+      navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+      setSearchQuery('');
+    } else {
+      navigate('/explore');
+    }
+  };
+
+  const handleQuickSearch = (term) => {
+    setSearchOpen(false);
+    setSearchQuery('');
+    navigate(`/search?q=${encodeURIComponent(term)}`);
+  };
+
+  const isSolid = scrolled || !hasHeroHeader || mobileOpen || searchOpen;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 no-print ${
         isSolid
-          ? 'bg-navy/97 backdrop-blur-md border-b border-gold/25 shadow-[0_4px_24px_rgba(0,0,0,0.25)]'
+          ? 'bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-[0_4px_24px_rgba(0,0,0,0.25)]'
           : 'bg-gradient-to-b from-navy/85 via-navy/50 to-transparent border-b border-white/10'
       }`}
     >
@@ -80,12 +127,12 @@ export default function Navbar({ onOpenSignup }) {
         <Link
           to="/"
           className="flex items-center gap-3 group shrink-0"
-          aria-label="India's Landmark Cases Home"
+          aria-label="Nyaya Lex Home"
         >
           <BrandLogo className="w-8 h-8 transition-transform duration-300 group-hover:scale-105" />
           <div className="flex flex-col">
             <span className="font-serif text-sm sm:text-base font-semibold tracking-[0.12em] text-white uppercase leading-tight">
-              India&apos;s Landmark Cases
+              Nyaya Lex
             </span>
             <span className="text-[10px] tracking-[0.22em] text-gold/90 uppercase hidden sm:block">
               Judicial Legacy Archive
@@ -118,8 +165,24 @@ export default function Navbar({ onOpenSignup }) {
           ))}
         </div>
 
-        {/* Right: Theme toggle + Bookmarks + Sign Up + Mobile menu */}
+        {/* Right: Search + Theme toggle + Bookmarks + Sign Up + Mobile menu */}
         <div className="flex items-center gap-2 sm:gap-3">
+
+          {/* Magnifying Glass Search Button */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            aria-label={searchOpen ? 'Close search bar' : 'Search cases'}
+            aria-expanded={searchOpen}
+            title="Search Cases"
+            className={`p-2 border transition-colors ${
+              searchOpen
+                ? 'border-gold text-gold bg-gold/15'
+                : 'border-white/20 text-white/85 hover:border-gold/70 hover:text-gold'
+            }`}
+          >
+            {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+          </button>
 
           {/* Dark / Light mode toggle */}
           <button
@@ -129,13 +192,11 @@ export default function Navbar({ onOpenSignup }) {
             title={dark ? 'Light mode' : 'Dark mode'}
             className="relative w-14 h-7 rounded-full border border-gold/40 bg-navy/60 hover:border-gold/70 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold shrink-0 overflow-hidden"
           >
-            {/* Track fill */}
             <span
               className={`absolute inset-0 rounded-full transition-all duration-300 ${
                 dark ? 'bg-gold/20' : 'bg-white/10'
               }`}
             />
-            {/* Thumb */}
             <span
               className={`absolute top-1 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-300 ${
                 dark
@@ -191,6 +252,46 @@ export default function Navbar({ onOpenSignup }) {
           </button>
         </div>
       </nav>
+
+      {/* Expandable Search Bar Panel */}
+      {searchOpen && (
+        <div className="bg-navy-deep/95 border-t border-gold/25 py-5 px-5 sm:px-8">
+          <div className="editorial-container">
+            <form onSubmit={handleNavSearchSubmit} role="search" className="flex flex-col sm:flex-row gap-2.5">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-gold absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search cases, constitutional articles (e.g., Article 14), statutes, or principles..."
+                  aria-label="Search landmark cases"
+                  className="w-full pl-11 pr-4 py-3 bg-navy-light/90 border border-gold/40 text-sm text-white placeholder:text-white/50 focus:border-gold focus:outline-none"
+                />
+              </div>
+              <button type="submit" className="btn-primary px-6 py-3 shrink-0">
+                Search
+              </button>
+            </form>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-white/50">
+                Try:
+              </span>
+              {QUICK_SEARCHES.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => handleQuickSearch(term)}
+                  className="px-2.5 py-1 text-xs border border-white/15 text-white/80 hover:border-gold hover:text-gold transition-colors"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (

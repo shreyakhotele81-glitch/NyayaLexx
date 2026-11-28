@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SignupModal from './components/SignupModal';
+import DisclaimerModal from './components/DisclaimerModal';
 import Home from './pages/Home';
 import About from './pages/About';
 import Team from './pages/Team';
@@ -25,6 +26,7 @@ function ScrollToTop() {
 
 function AppShell() {
   const [signupOpen, setSignupOpen] = useState(false);
+  const [disclaimerOpen, setDisclaimerOpen] = useState(true);
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
@@ -49,6 +51,7 @@ function AppShell() {
 
       <Footer />
       <SignupModal isOpen={signupOpen} onClose={() => setSignupOpen(false)} />
+      <DisclaimerModal isOpen={disclaimerOpen} onProceed={() => setDisclaimerOpen(false)} />
     </div>
   );
 }
