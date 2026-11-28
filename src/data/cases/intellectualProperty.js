@@ -1,0 +1,227 @@
+/**
+ * Intellectual Property Rights — 6 Landmark Judgments
+ * Source: notes2.docx
+ */
+
+const OFFICIAL_SOURCES = [
+  { label: 'Supreme Court of India', url: 'https://www.sci.gov.in/' },
+  { label: 'India Code (Patents, Copyright & Trade Marks Acts)', url: 'https://www.indiacode.nic.in/' },
+  { label: 'Indian Kanoon (Search Judgments)', url: 'https://indiankanoon.org/' },
+];
+
+export const INTELLECTUAL_PROPERTY_CASES = [
+  {
+    id: 'diamond-v-chakrabarty-1980-ip',
+    canonicalKey: 'diamond-v-chakrabarty-1980',
+    slug: 'diamond-v-chakrabarty-1980',
+    title: 'Diamond v. Chakrabarty',
+    year: 1980,
+    date: '',
+    court: 'Supreme Court of the United States',
+    origin: 'Foreign Precedent (US Supreme Court)',
+    citation: '447 US 303 (1980)',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Held by a 5–4 majority that a live, human-made genetically engineered bacterium is patentable subject matter as a "manufacture" or "composition of matter", distinguishing human-made inventions from products of nature.',
+    background:
+      'Microbiologist Ananda Chakrabarty engineered a bacterium capable of breaking down crude oil for oil-spill remediation. The US Patent Office rejected his claim on the ground living organisms were unpatentable.',
+    legalIssues: [
+      'Is a live, human-made micro-organism patentable subject matter under 35 USC § 101?',
+    ],
+    petitionerArguments: ['Living organisms fell outside statutory patentable categories without express Congressional intent.'],
+    respondentArguments: ['The engineered bacterium was a non-naturally occurring human-made composition of matter.'],
+    judgment:
+      'By 5–4, the US Supreme Court held the micro-organism patentable: the line lies not between living and inanimate things, but between products of nature and human-made inventions ("anything under the sun that is made by man").',
+    legalPrinciples: ['Patentability of Genetically Engineered Micro-organisms', 'Products of Nature vs. Human-Made Inventions'],
+    constitutionalArticles: [],
+    statutes: [
+      { name: 'Patent Law Context', provisions: ['35 USC § 101', 'TRIPS Agreement Article 27(3)(b)', 'Indian Patents Act, 1970 Section 3(j)'] },
+    ],
+    legalKeywords: ['Biotechnology Patent', 'Micro-organism', 'TRIPS Article 27', 'Section 3(j) Patents Act', 'Foreign Precedent'],
+    constitutionalImpact: 'Catalysed global biotechnology patenting and informed Indian debates on Section 3(j) Patents Act.',
+    longTermImpact: 'Landmark comparative patent law authority.',
+    timeline: [{ year: '1980', event: 'US Supreme Court upholds patentability of engineered micro-organisms.' }],
+    relatedCases: ['novartis-ag-2013-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'novartis-ag-2013-ip',
+    canonicalKey: 'novartis-ag-2013',
+    slug: 'novartis-ag-v-union-of-india-2013',
+    title: 'Novartis AG v. Union of India',
+    year: 2013,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(2013) 6 SCC 1',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Upheld Section 3(d) of the Patents Act, 1970 against evergreening of pharmaceutical patents, holding that a new form of a known drug (Glivec / imatinib mesylate beta crystalline) must show enhanced therapeutic efficacy rather than mere bioavailability.',
+    background:
+      'Novartis sought an Indian patent for the beta crystalline form of imatinib mesylate (Glivec). The patent office rejected it under Section 3(d) of the Patents Act, 1970; Novartis challenged Section 3(d) under Article 14 and TRIPS.',
+    legalIssues: [
+      'Is the beta crystalline form of imatinib mesylate patentable, and is Section 3(d) constitutionally valid and TRIPS-compliant?',
+    ],
+    petitionerArguments: ['Higher bioavailability and physicochemical properties satisfied efficacy and Section 3(d) was vague.'],
+    respondentArguments: ['Section 3(d) prevents patent evergreening to protect public health and affordable medicine access.'],
+    judgment:
+      'The Supreme Court dismissed Novartis’s appeal, upholding Section 3(d) as valid and consistent with TRIPS/Doha Declaration flexibilities, and ruling that "efficacy" for medicines strictly means therapeutic efficacy.',
+    legalPrinciples: ['Anti-Evergreening Safeguard (Section 3(d) Patents Act)', 'Therapeutic Efficacy Standard', 'TRIPS Flexibilities & Access to Medicines'],
+    constitutionalArticles: ['Article 14', 'Article 21'],
+    statutes: [
+      {
+        name: 'Patent & Constitutional Laws',
+        provisions: ['Patents Act, 1970 Sections 2(1)(j), 2(1)(ja), 3(d)', 'Constitution Articles 14 & 21', 'TRIPS Articles 8 & 27'],
+      },
+    ],
+    legalKeywords: ['Novartis', 'Section 3(d)', 'Evergreening', 'Therapeutic Efficacy', 'Glivec', 'TRIPS', 'Affordable Medicines'],
+    constitutionalImpact: 'Harmonised Indian patent law with Article 21 right to health and TRIPS Doha flexibilities.',
+    longTermImpact: 'Global benchmark judgment on pharmaceutical patent standards and public health.',
+    timeline: [
+      { year: '2005', event: 'Patents (Amendment) Act, 2005 introduces strengthened Section 3(d).' },
+      { year: '2013', event: 'Supreme Court rejects Glivec patent and upholds Section 3(d).' },
+    ],
+    relatedCases: ['diamond-v-chakrabarty-1980-ip', 'cadila-healthcare-2001-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'feist-publications-1991-ip',
+    canonicalKey: 'feist-publications-1991',
+    slug: 'feist-publications-inc-v-rural-telephone-service-co-1991',
+    title: 'Feist Publications, Inc. v. Rural Telephone Service Co.',
+    year: 1991,
+    date: '',
+    court: 'Supreme Court of the United States',
+    origin: 'Foreign Precedent (US Supreme Court)',
+    citation: '499 US 340 (1991)',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Rejected the "sweat of the brow" doctrine in copyright, holding that originality requires independent creation plus at least a "modicum of creativity"; raw facts in alphabetical white-pages directories cannot be copyrighted.',
+    background:
+      'Feist copied 1,300 subscriber listings from Rural Telephone’s alphabetical white-pages directory. Rural sued for copyright infringement based on its compilation labour.',
+    legalIssues: [
+      'Is an alphabetical compilation of factual telephone listings protected by copyright?',
+    ],
+    petitionerArguments: ['Alphabetical arrangement of raw facts lacked creative originality.'],
+    respondentArguments: ['Sweat and expense invested in compiling the directory deserved copyright protection.'],
+    judgment:
+      'The US Supreme Court unanimously ruled for Feist: originality is the constitutional sine qua non of copyright, requiring independent creation plus a modicum of creativity; "sweat of the brow" was rejected.',
+    legalPrinciples: ['Rejection of "Sweat of the Brow" Doctrine', 'Modicum of Creativity Standard (Compare EBC v. Modak)', 'Facts Are Not Copyrightable'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Copyright Instruments', provisions: ['17 USC §§ 101, 102(b), 103', 'Berne Convention Article 2(5)', 'TRIPS Article 10(2)'] }],
+    legalKeywords: ['Originality', 'Sweat of the Brow', 'Modicum of Creativity', 'Copyright Compilation', 'Foreign Precedent'],
+    constitutionalImpact: 'Comparative milestone directly examined by the Indian Supreme Court in Eastern Book Company v. D.B. Modak (2008).',
+    longTermImpact: 'Defines global database and factual compilation copyright boundaries.',
+    timeline: [{ year: '1991', event: 'US Supreme Court rejects "sweat of the brow" in Feist.' }],
+    relatedCases: ['eastern-book-company-2008-ip', 'rg-anand-1978-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'eastern-book-company-2008-ip',
+    canonicalKey: 'eastern-book-company-2008',
+    slug: 'eastern-book-company-v-d-b-modak-2008',
+    title: 'Eastern Book Company v. D.B. Modak',
+    year: 2008,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(2008) 1 SCC 1',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Adopted the middle-ground "skill and judgment" standard of copyright originality in India—rejecting both pure "sweat of the brow" and US "modicum of creativity"—protecting EBC’s SCC headnotes and editorial inputs while keeping Supreme Court judgment texts in the public domain.',
+    background:
+      'EBC, publisher of Supreme Court Cases (SCC), sued CD-ROM publisher Grand Jurix for copying raw judgment texts alongside SCC paragraph numbers, headnotes, and editorial notes.',
+    legalIssues: [
+      'What standard of originality governs derivative/edited works under the Copyright Act, 1957, and what portions of edited law reports are protected?',
+    ],
+    petitionerArguments: ['Substantial editorial skill went into formatting, cross-referencing, and authoring headnotes.'],
+    respondentArguments: ['Supreme Court judgments are public domain works under Section 52(1)(q) and uncopyrightable.'],
+    judgment:
+      'The Supreme Court adopted the Canadian CCH "skill and judgment" standard (more than trivial/mechanical effort): raw judgment text and simple paragraph numbering lacked originality and remained public domain, whereas EBC’s headnotes, footnotes, and editorial notes involving skill and judgment enjoyed copyright.',
+    legalPrinciples: ['"Skill and Judgment" Standard of Originality', 'Public Domain Status of Judicial Opinions (Section 52(1)(q))'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Copyright Act, 1957', provisions: ['Section 13', 'Section 14', 'Section 2(k)', 'Section 52(1)(q)'] }],
+    legalKeywords: ['Skill and Judgment', 'Originality', 'Copyright', 'Law Reports', 'Public Domain', 'Eastern Book Company'],
+    constitutionalImpact: 'Established India’s authoritative copyright originality threshold.',
+    longTermImpact: 'Balancing legal publishing incentives with public access to judicial texts.',
+    timeline: [{ year: '2008', event: 'Supreme Court adopts "skill and judgment" originality standard in India.' }],
+    relatedCases: ['feist-publications-1991-ip', 'rg-anand-1978-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'rg-anand-1978-ip',
+    canonicalKey: 'rg-anand-1978',
+    slug: 'r-g-anand-v-delux-films-1978',
+    title: 'R.G. Anand v. Delux Films',
+    year: 1978,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: 'AIR 1978 SC 1613',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Foundational Indian copyright ruling establishing the Idea–Expression Dichotomy and the "lay observer / unmistakable impression" test for substantial similarity between a play and a film.',
+    background:
+      'Playwright R.G. Anand sued producers of the film New Delhi alleging infringement of his play Hum Hindustani, which explored a similar provincial-integration theme.',
+    legalIssues: [
+      'Does copyright protect themes or ideas, and how is infringement of a literary work by a film tested?',
+    ],
+    petitionerArguments: ['The film copied central thematic situations and characters from the play.'],
+    respondentArguments: ['Broad social themes are common property and the film’s expression and treatment differed materially.'],
+    judgment:
+      'The Supreme Court held there is no copyright in an idea, theme, subject matter, or plot—only in its expression. Applying the lay-observer test (whether a viewer gets an unmistakable impression the film is a copy), no infringement was found.',
+    legalPrinciples: ['Idea–Expression Dichotomy', 'Lay Observer / Unmistakable Impression Test for Substantial Similarity'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Copyright Act, 1957', provisions: ['Section 13', 'Section 14', 'Section 51'] }],
+    legalKeywords: ['Idea Expression Dichotomy', 'Substantial Similarity', 'Lay Observer Test', 'Copyright Infringement', 'R.G. Anand'],
+    constitutionalImpact: 'Protects creative freedom to build upon shared social themes and ideas.',
+    longTermImpact: 'The classic Indian precedent in film, OTT, script, and literary copyright disputes.',
+    timeline: [{ year: '1978', event: 'Supreme Court lays down seven propositions on idea-expression and infringement.' }],
+    relatedCases: ['eastern-book-company-2008-ip', 'feist-publications-1991-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'cadila-healthcare-2001-ip',
+    canonicalKey: 'cadila-healthcare-2001',
+    slug: 'cadila-health-care-ltd-v-cadila-pharmaceuticals-ltd-2001',
+    title: 'Cadila Health Care Ltd. v. Cadila Pharmaceuticals Ltd.',
+    year: 2001,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(2001) 5 SCC 73',
+    subject: 'Intellectual Property Rights',
+    judges: [],
+    summary:
+      'Established multifactor criteria for deceptive similarity in trademark and passing-off actions, mandating a strictly heightened standard for pharmaceutical products where brand confusion can endanger human life.',
+    background:
+      'Cadila Health Care marketed malaria drug "Falcitab", while Cadila Pharmaceuticals launched "Falcigo". Cadila Health Care sued for passing off.',
+    legalIssues: [
+      'What factors determine deceptive similarity and likelihood of confusion in trademark and passing off, particularly for medicines?',
+    ],
+    petitionerArguments: ['Phonetic and visual similarity between Falcitab and Falcigo risked fatal medical mix-ups.'],
+    respondentArguments: ['Drugs were Schedule-L/prescription medicines sold through medical professionals.'],
+    judgment:
+      'The Supreme Court laid down comprehensive deceptive-similarity factors (nature of marks, visual/phonetic/structural resemblance, nature of goods, purchaser class, mode of purchase) and stressed stricter scrutiny for pharmaceutical trademarks regardless of prescription status.',
+    legalPrinciples: ['Heightened Standard for Pharmaceutical Trademark Confusion', 'Multifactor Deceptive Similarity Test'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Trade Marks Act, 1999', provisions: ['Section 2(1)(h)', 'Section 11', 'Section 27(2) (Passing off)', 'Section 29', 'Section 134'] }],
+    legalKeywords: ['Deceptive Similarity', 'Trademark', 'Passing Off', 'Pharmaceutical Marks', 'Cadila', 'Likelihood of Confusion'],
+    constitutionalImpact: 'Elevated public-health safety in Indian trademark confusion jurisprudence.',
+    longTermImpact: 'Leading Supreme Court authority cited in virtually every Indian trademark and passing-off suit.',
+    timeline: [{ year: '2001', event: 'Supreme Court establishes strict deceptive-similarity test for pharmaceuticals.' }],
+    relatedCases: ['novartis-ag-2013-ip'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+];

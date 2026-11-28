@@ -1,0 +1,230 @@
+/**
+ * Labour & Industrial Law — 6 Landmark Judgments
+ * Source: notes.docx
+ */
+
+const OFFICIAL_SOURCES = [
+  { label: 'Supreme Court of India', url: 'https://www.sci.gov.in/' },
+  { label: 'India Code (Labour Legislation)', url: 'https://www.indiacode.nic.in/' },
+  { label: 'Indian Kanoon (Search Judgments)', url: 'https://indiankanoon.org/' },
+];
+
+export const LABOUR_LAW_CASES = [
+  {
+    id: 'bangalore-water-supply-1978-labour',
+    canonicalKey: 'bangalore-water-supply-1978',
+    slug: 'bangalore-water-supply-and-sewerage-board-v-a-rajappa-1978',
+    title: 'Bangalore Water Supply and Sewerage Board v. A. Rajappa',
+    year: 1978,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(1978) 2 SCC 213; AIR 1978 SC 548',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Seven-judge Bench articulated the broad "Triple Test" defining "industry" under Section 2(j) of the Industrial Disputes Act, 1947 (subject to later judicial reconsideration and Industrial Relations Code, 2020 verification).',
+    background:
+      'Employees of the Bangalore Water Supply and Sewerage Board raised an industrial dispute, prompting a seven-judge reconsideration of what constitutes an "industry" under Section 2(j) ID Act.',
+    legalIssues: [
+      'What activities and organisations fall within Section 2(j)’s definition of "industry" under the Industrial Disputes Act, 1947?',
+    ],
+    petitionerArguments: ['Statutory municipal boards performing public duties should fall outside "industry".'],
+    respondentArguments: ['Employees of systematic enterprises providing goods or services require Industrial Disputes Act protection.'],
+    judgment:
+      'The seven-judge Bench adopted a broad functional interpretation ("Triple Test"): systematic activity, organised by employer-employee cooperation, for production/distribution of goods or services satisfying human wants (with specific sovereign-function exceptions). Note: Verify current status against subsequent larger-Bench references and the Industrial Relations Code, 2020.',
+    legalPrinciples: ['Triple Test Definition of "Industry" (Section 2(j) ID Act)', 'Sovereign Function Exception'],
+    constitutionalArticles: [],
+    statutes: [
+      {
+        name: 'Industrial Relations Statutes',
+        provisions: ['Industrial Disputes Act, 1947 Section 2(j)', 'Industrial Relations Code, 2020 (verify commencement/text)'],
+      },
+    ],
+    legalKeywords: ['Industry', 'Triple Test', 'Section 2(j)', 'Industrial Disputes Act', 'Bangalore Water Supply'],
+    constitutionalImpact: 'Expanded industrial dispute protections to charitable, municipal, and educational employees.',
+    longTermImpact: 'Historical leading authority on "industry", flagged for checking Industrial Relations Code, 2020 updates.',
+    timeline: [{ year: '1978', event: 'Seven-judge Bench formulates Triple Test for "industry".' }],
+    relatedCases: ['firestone-tyre-1973-labour', 'hussainbhai-1978-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'firestone-tyre-1973-labour',
+    canonicalKey: 'firestone-tyre-1973',
+    slug: 'workmen-of-firestone-tyre-rubber-co-v-management-1973',
+    title: 'Workmen of Firestone Tyre & Rubber Co. of India v. Management',
+    year: 1973,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(1973) 1 SCC 813; AIR 1973 SC 1227',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Explained Section 11A of the Industrial Disputes Act, 1947, empowering Labour Courts and Tribunals to reappraise evidence, review proportionality of punishment, and take evidence even where a domestic enquiry was defective or absent.',
+    background:
+      'Workmen challenged disciplinary dismissals after Section 11A was inserted into the Industrial Disputes Act, raising questions over how broadly tribunals could interfere with domestic enquiries.',
+    legalIssues: [
+      'What powers do industrial adjudicators have under Section 11A ID Act when reviewing dismissals or defective domestic enquiries?',
+    ],
+    petitionerArguments: ['Section 11A empowered tribunals to reappraise evidence and modify disproportionate punishments.'],
+    respondentArguments: ['Management domestic enquiry findings should not be lightly overturned.'],
+    judgment:
+      'The Supreme Court clarified Section 11A empowered industrial adjudicators to reappraise domestic enquiry evidence, examine whether punishment was justified, and allow management to adduce fresh evidence where an enquiry was defective or absent.',
+    legalPrinciples: ['Section 11A Adjudicatory Powers Over Dismissal', 'Natural Justice in Domestic Enquiries'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Industrial Disputes Act, 1947', provisions: ['Section 11A'] }],
+    legalKeywords: ['Section 11A', 'Domestic Enquiry', 'Dismissal', 'Industrial Tribunal', 'Firestone'],
+    constitutionalImpact: 'Strengthened industrial justice and proportionality review in employee dismissals.',
+    longTermImpact: 'Cornerstone precedent on domestic enquiry validity and Section 11A powers.',
+    timeline: [{ year: '1973', event: 'Supreme Court defines scope of Section 11A Industrial Disputes Act.' }],
+    relatedCases: ['bangalore-water-supply-1978-labour', 'sail-waterfront-2001-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'pudr-asiad-workers-1982-labour',
+    canonicalKey: 'pudr-asiad-workers-1982',
+    slug: 'peoples-union-for-democratic-rights-v-union-of-india-1982',
+    title: "People's Union for Democratic Rights v. Union of India",
+    year: 1982,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(1982) 3 SCC 235; AIR 1982 SC 1473',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Held that extracting work for less than statutory minimum wages amounts to "forced labour" under Article 23, expanding Public Interest Litigation locus standi and State enforcement duties.',
+    background:
+      'A PIL challenged non-payment of minimum wages and widespread labour-law violations affecting construction workers engaged on 1982 Asian Games projects in Delhi.',
+    legalIssues: [
+      'Does payment below minimum wages constitute "forced labour" under Article 23, and what are State enforcement duties?',
+    ],
+    petitionerArguments: ['Economic compulsion forcing workers to accept sub-minimum wages violated Article 23 and labour statutes.'],
+    respondentArguments: ['Work was voluntary under contractors, and a social group lacked standing.'],
+    judgment:
+      'The Supreme Court held that labour paid less than minimum wages constitutes forced labour under Article 23 because economic necessity destroys free choice. It affirmed PIL standing and ordered strict State enforcement of minimum wages and contract labour laws.',
+    legalPrinciples: ['Sub-Minimum Wage as Forced Labour (Article 23)', 'Public Interest Litigation Standing', 'Human Dignity under Article 21'],
+    constitutionalArticles: ['Article 21', 'Article 23', 'Article 32'],
+    statutes: [
+      { name: 'Constitution of India', provisions: ['Article 21', 'Article 23', 'Article 32'] },
+      { name: 'Labour Welfare Statutes', provisions: ['Minimum Wages Act, 1948', 'Contract Labour (Regulation and Abolition) Act, 1970'] },
+    ],
+    legalKeywords: ['Minimum Wages', 'Forced Labour', 'Article 23', 'Article 21', 'Article 32', 'Asiad Workers Case', 'PIL'],
+    constitutionalImpact: 'Infused Article 23 with robust socioeconomic protection against economic exploitation.',
+    longTermImpact: 'Landmark decision in both constitutional Fundamental Rights and Indian labour law.',
+    timeline: [{ year: '1982', event: 'Supreme Court equates sub-minimum wage exploitation with forced labour under Article 23.' }],
+    relatedCases: ['bandhua-mukti-morcha-1984-labour', 'hussainbhai-1978-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'bandhua-mukti-morcha-1984-labour',
+    canonicalKey: 'bandhua-mukti-morcha-1984',
+    slug: 'bandhua-mukti-morcha-v-union-of-india-1984',
+    title: 'Bandhua Mukti Morcha v. Union of India',
+    year: 1984,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(1984) 3 SCC 161; AIR 1984 SC 802',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Treated a letter alleging bonded labour in stone quarries as an Article 32 PIL, appointed socio-legal commissions, and ordered identification, release, and rehabilitation of bonded labourers under Articles 21 and 23.',
+    background:
+      'A social action organisation alerted the Supreme Court to inhuman working conditions and debt bondage of stone quarry workers in Haryana.',
+    legalIssues: [
+      'What are the State’s constitutional and statutory duties to identify, release, and rehabilitate bonded labourers under Articles 21, 23, and 32?',
+    ],
+    petitionerArguments: ['Workers trapped in quarry bondage suffered violation of dignity and freedom from forced labour.'],
+    respondentArguments: ['Workers were free migrant labourers and a letter could not invoke Article 32.'],
+    judgment:
+      'The Supreme Court upheld epistolary PIL jurisdiction, deployed fact-finding commissioners, and issued sweeping directions to identify, release, and rehabilitate bonded workers and enforce humane conditions.',
+    legalPrinciples: ['Abolition & Rehabilitation of Bonded Labour', 'Epistolary Jurisdiction & Fact-Finding Commissions under Article 32', 'Right to Live with Dignity (Article 21)'],
+    constitutionalArticles: ['Article 21', 'Article 23', 'Article 32'],
+    statutes: [
+      { name: 'Constitution of India', provisions: ['Article 21', 'Article 23', 'Article 32'] },
+      { name: 'Labour Welfare Statutes', provisions: ['Bonded Labour System (Abolition) Act, 1976'] },
+    ],
+    legalKeywords: ['Bonded Labour', 'Article 21', 'Article 23', 'Article 32', 'PIL', 'Rehabilitation'],
+    constitutionalImpact: 'Pioneered non-adversarial fact-finding commissions in Indian Public Interest Litigation.',
+    longTermImpact: 'Cornerstone authority on human dignity and bonded labour eradication.',
+    timeline: [{ year: '1984', event: 'Supreme Court issues directions for release and rehabilitation of bonded quarry workers.' }],
+    relatedCases: ['pudr-asiad-workers-1982-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'sail-waterfront-2001-labour',
+    canonicalKey: 'sail-waterfront-2001',
+    slug: 'steel-authority-of-india-ltd-v-national-union-waterfront-workers-2001',
+    title: 'Steel Authority of India Ltd. v. National Union Waterfront Workers',
+    year: 2001,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(2001) 7 SCC 1',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Constitution Bench overruled Air India Statutory Corp. and held that prohibition of contract labour under Section 10 CLRA Act does not result in automatic absorption by the principal employer unless the contract is found sham/camouflage.',
+    background:
+      'Following abolition notifications prohibiting contract labour in specified jobs, contract workers claimed automatic regularisation by principal employers.',
+    legalIssues: [
+      'Does abolition of contract labour under Section 10 CLRA Act automatically mandate absorption of contract workers by the principal employer?',
+    ],
+    petitionerArguments: ['Statutory prohibition without automatic absorption would throw workers into unemployment.'],
+    respondentArguments: ['The CLRA Act contains no mandate for automatic absorption upon Section 10 abolition.'],
+    judgment:
+      'The Constitution Bench held abolition under Section 10 does not trigger automatic absorption. However, if an industrial adjudicator finds the intermediary contract is a sham or camouflage, it may declare the workers direct employees of the principal employer.',
+    legalPrinciples: ['No Automatic Absorption Upon Section 10 Abolition', 'Sham/Camouflage Contract Test'],
+    constitutionalArticles: [],
+    statutes: [
+      { name: 'Labour Statutes', provisions: ['Contract Labour (Regulation and Abolition) Act, 1970 Section 10', 'Industrial Disputes Act, 1947'] },
+    ],
+    legalKeywords: ['Contract Labour', 'SAIL Case', 'Section 10 CLRA', 'Automatic Absorption', 'Sham Contract'],
+    constitutionalImpact: 'Clarified statutory limits of contract labour abolition.',
+    longTermImpact: 'Governs contract worker regularisation and sham-contract litigation across PSUs and industry.',
+    timeline: [{ year: '2001', event: 'Constitution Bench overrules Air India Statutory Corp. on automatic absorption.' }],
+    relatedCases: ['hussainbhai-1978-labour', 'firestone-tyre-1973-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+  {
+    id: 'hussainbhai-1978-labour',
+    canonicalKey: 'hussainbhai-1978',
+    slug: 'hussainbhai-calicut-v-alath-factory-thozhilali-union-1978',
+    title: 'Hussainbhai, Calicut v. Alath Factory Thozhilali Union',
+    year: 1978,
+    date: '',
+    court: 'Supreme Court of India',
+    origin: 'Indian Judicial Decision',
+    citation: '(1978) 4 SCC 257; AIR 1978 SC 1410',
+    subject: 'Labour & Industrial Law',
+    judges: [],
+    summary:
+      'Articulated the "economic reality and control" test to pierce intermediary contractor arrangements and identify the factory owner as the true employer under labour law.',
+    background:
+      'Rope-making workers worked inside a factory through contractors while the factory owner supplied premises, raw materials, tools, exercised economic control, and took the output.',
+    legalIssues: [
+      'Should formal contractor agreements mask the real employer, or can courts examine economic reality and actual control?',
+    ],
+    petitionerArguments: ['Workers were engaged by independent contractors, not directly by the factory owner.'],
+    respondentArguments: ['Complete economic dependence and production control made the factory owner the true employer.'],
+    judgment:
+      'The Supreme Court looked beyond formal contractual screens and held the factory owner was the real employer based on economic reality, control over work, and integration into the enterprise.',
+    legalPrinciples: ['Substance Over Form (Economic Reality Test)', 'Identifying the Real Employer'],
+    constitutionalArticles: [],
+    statutes: [{ name: 'Industrial Disputes Act, 1947', provisions: ['Definition of workman and employer'] }],
+    legalKeywords: ['Economic Reality Test', 'Control Test', 'Employer Employee Relationship', 'Hussainbhai', 'Contractors'],
+    constitutionalImpact: 'Prevented employers from evading statutory labour obligations through paper intermediaries.',
+    longTermImpact: 'Leading authority in both traditional industrial disputes and modern gig/contract worker jurisprudence.',
+    timeline: [{ year: '1978', event: 'Supreme Court applies economic reality test to identify real employer.' }],
+    relatedCases: ['sail-waterfront-2001-labour', 'pudr-asiad-workers-1982-labour'],
+    images: [],
+    sources: OFFICIAL_SOURCES,
+  },
+];

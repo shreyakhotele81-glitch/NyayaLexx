@@ -1,0 +1,291 @@
+/* ─── Google Fonts ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens: Light Mode ─────────────────────── */
+:root {
+  --bg-page:        #F6F3EC;
+  --bg-surface:     #FFFFFF;
+  --bg-surface-alt: #FAF8F4;
+  --bg-inset:       #EAE4D7;
+  --text-primary:   #17191D;
+  --text-secondary: #858B95;
+  --text-muted:     rgba(23,25,29,0.65);
+  --border-soft:    rgba(16,28,44,0.10);
+  --border-medium:  rgba(16,28,44,0.18);
+  --navy:           #101C2C;
+  --gold:           #B89A62;
+  --gold-dark:      #967A45;
+  --shadow-card:    0 4px 24px -4px rgba(16,28,44,0.07), 0 1px 4px rgba(16,28,44,0.04);
+  --shadow-hover:   0 18px 48px -8px rgba(16,28,44,0.14), 0 4px 16px rgba(16,28,44,0.06);
+  --select-bg:      #FFFFFF;
+  --input-bg:       #FFFFFF;
+  --tag-bg:         #F6F3EC;
+  --tag-text:       #101C2C;
+}
+
+/* ─── Design Tokens: Dark Mode ──────────────────────── */
+.dark {
+  --bg-page:        #0E1621;
+  --bg-surface:     #17202E;
+  --bg-surface-alt: #1A2535;
+  --bg-inset:       #111928;
+  --text-primary:   #E8E2D6;
+  --text-secondary: #8B9099;
+  --text-muted:     rgba(232,226,214,0.60);
+  --border-soft:    rgba(184,154,98,0.14);
+  --border-medium:  rgba(184,154,98,0.24);
+  --navy:           #101C2C;
+  --gold:           #B89A62;
+  --gold-dark:      #CEB482;
+  --shadow-card:    0 4px 24px -4px rgba(0,0,0,0.30), 0 1px 4px rgba(0,0,0,0.20);
+  --shadow-hover:   0 18px 48px -8px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.25);
+  --select-bg:      #1A2535;
+  --input-bg:       #1A2535;
+  --tag-bg:         #1A2535;
+  --tag-text:       #E8E2D6;
+}
+
+/* ─── Base ───────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B89A62;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(184,154,98,0.28);
+    color: #101C2C;
+  }
+}
+
+/* ─── Component Utilities ────────────────────────────── */
+@layer components {
+
+  .editorial-container {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  /* ── Separators ── */
+  .gold-rule {
+    @apply h-px bg-gradient-to-r from-gold/80 via-gold/40 to-transparent;
+  }
+  .gold-rule-center {
+    @apply h-px w-20 bg-gold mx-auto;
+  }
+
+  /* ── Cards ── */
+  .editorial-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    @apply transition-all duration-300 relative;
+  }
+  .editorial-card:hover {
+    border-color: rgba(184,154,98,0.55);
+    box-shadow: var(--shadow-hover);
+    @apply -translate-y-1;
+  }
+  .editorial-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #B89A62, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .editorial-card:hover::before {
+    opacity: 1;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-gold text-navy font-semibold text-xs uppercase tracking-[0.14em]
+           transition-all duration-200
+           hover:bg-gold-light hover:shadow-[0_4px_20px_rgba(184,154,98,0.4)]
+           active:translate-y-px;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           border border-gold/60 text-white font-semibold text-xs uppercase tracking-[0.14em]
+           transition-all duration-200
+           hover:bg-gold/15 hover:border-gold;
+  }
+
+  /* btn-outline-navy uses CSS vars so it works in both modes */
+  .btn-outline-navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--border-medium);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: all 0.2s ease;
+  }
+  .btn-outline-navy:hover {
+    background-color: #101C2C;
+    color: #FFFFFF;
+    border-color: #101C2C;
+  }
+
+  /* ── Section & Form Utilities ── */
+  .section-ivory {
+    background-color: var(--bg-page);
+  }
+  .section-white {
+    background-color: var(--bg-surface);
+  }
+  .section-alt {
+    background-color: var(--bg-surface-alt);
+  }
+  .section-inset {
+    background-color: var(--bg-inset);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus {
+    border-color: #B89A62;
+    outline: none;
+  }
+  .form-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    background-color: var(--select-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B89A62' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    cursor: pointer;
+  }
+  .form-select:focus {
+    border-color: #B89A62;
+    outline: none;
+  }
+}
+
+/* ─── Dark Mode Surface & Typography Overrides ──────── */
+.dark .bg-ivory,
+.dark .bg-ivory\/70,
+.dark .bg-ivory\/40 {
+  background-color: var(--bg-page);
+}
+.dark .bg-ivory-light {
+  background-color: var(--bg-surface-alt);
+}
+.dark .bg-white {
+  background-color: var(--bg-surface);
+}
+.dark .bg-white\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+.dark .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.dark .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.dark .bg-navy\/5 {
+  background-color: rgba(184, 154, 98, 0.08);
+}
+
+.dark .text-navy {
+  color: #F2EDE3;
+}
+.dark .bg-gold.text-navy,
+.dark .btn-primary,
+.dark .bg-white\/90.text-navy,
+.dark .text-navy.bg-gold {
+  color: #101C2C;
+}
+.dark .text-charcoal {
+  color: var(--text-primary);
+}
+.dark .text-charcoal\/85,
+.dark .text-charcoal\/80 {
+  color: rgba(232, 226, 214, 0.85);
+}
+.dark .text-charcoal\/75,
+.dark .text-charcoal\/70,
+.dark .text-charcoal\/65,
+.dark .text-charcoal\/60 {
+  color: var(--text-muted);
+}
+.dark .text-charcoal\/50,
+.dark .text-charcoal\/45,
+.dark .text-charcoal\/40 {
+  color: rgba(232, 226, 214, 0.48);
+}
+
+.dark .border-navy\/10,
+.dark .border-navy\/15 {
+  border-color: var(--border-soft);
+}
+.dark .border-navy\/20,
+.dark .border-navy\/25 {
+  border-color: var(--border-medium);
+}
+.dark .hover\:text-navy:hover {
+  color: #CEB482;
+}
+.dark input.bg-ivory\/40,
+.dark textarea.bg-ivory\/40 {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+}
+.dark input.bg-ivory\/40:focus,
+.dark textarea.bg-ivory\/40:focus {
+  background-color: var(--bg-surface);
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: rgba(184,154,98,0.5); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B89A62; }
+
+/* ─── Print Styles ───────────────────────────────────── */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .print-full-width { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+}
